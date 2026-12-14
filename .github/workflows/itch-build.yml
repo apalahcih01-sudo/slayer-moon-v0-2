@@ -1,36 +1,33 @@
-name: Build itch.io Bundle
+name: Build itch.io ZIP
 
 on:
-  push:
-    branches:
-      - main
-      - master
   workflow_dispatch:
+  push:
+    branches: [ main ]
 
 jobs:
-  build-itch-zip:
+  build:
     runs-on: ubuntu-latest
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
 
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: '24'
 
       - name: Install dependencies
-        run: npm install
+        run: npm install --legacy-peer-deps --no-audit --no-fund
 
       - name: Build production bundle
         run: npm run build
 
-      - name: Package dist contents into slayer-moon-itch.zip
-        working-directory: dist
-        run: zip -r ../slayer-moon-itch.zip *
+      - name: Package dist contents into ZIP
+        run: |
+          cd dist
+          zip -r ../slayer-moon-itch.zip .
 
-      - name: Upload itch.io ZIP artifact
-        uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v4
         with:
-          name: slayer-moon-itch
+          name: slayer-moon-itch-zip
           path: slayer-moon-itch.zip
