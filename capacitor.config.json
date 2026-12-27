@@ -1,0 +1,12 @@
+{
+  "appId": "com.koyashii.slayermoon",
+  "appName": "Slayer Moon",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  },
+  "android": {
+    "backgroundColor": "#090b12",
+    "allowMixedContent": false
+  }
+}
