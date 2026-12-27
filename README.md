@@ -1,22 +1,45 @@
 # Slayer Moon
 
-A 2D procedural HTML5 Canvas action-platformer built with Vite, React, and TypeScript—zero external image or audio files, ready for itch.io HTML5 iframe embedding and GitHub Pages.
+Game action RPG 2D mandiri (single-file HTML5 Canvas) karya **Koyashii**, siap dijalankan langsung di browser, **GitHub Pages**, **PWABuilder (APK/Android)**, maupun **itch.io**.
 
-## Controls
+## Struktur Repositori
 
-- **Move:** `WASD` or `Arrow Keys` (Hold `S` / `Down` to drop through platforms)
-- **Jump / Double Jump:** `Space` / `W` / `Up`
-- **Moon Slash & Parry:** `J` or `Z` (Time slash right before an enemy projectile hits to deflect it back and charge `+30%` Moon Meter)
-- **Dash:** `K` or `X`
-- **Cycle Moon Phase:** `Shift` or `E` (`Crescent` fast · `Half Moon` wide arc · `Full Moon` heavy guard-break & shockwave)
-- **Moon Burst:** `L` or `C` (When Moon Meter ≥ 50%; heals `+1 HP` at 100%)
-- **Pause / Mute / Fullscreen:** `P` or `Esc` / `M` / `F`
-- **Touch / Mouse Controls:** Auto-enabled on touch devices or toggleable in the top-right HUD.
+- `index.html` — Game lengkap (HTML + CSS + Vanilla JS tanpa build step), 4 karakter (`Default`, `Topi Sawah`, `Tengkorak Ungu`, `Beast`), Chapter 1–4 terbuka (termasuk Twin/Mirror Boss di `2-10`, Lich Boss di `3-10`, dan Eclipse Dragon Boss di `4-10`), Bahasa `ID / JP / EN`, Web Audio limiter + boost mobile, Vehicles Garage (5 mount), Pistol Ally, Side Quest, dan registrasi Service Worker `./sw.js`.
+- `manifest.json` — Konfigurasi PWA (`start_url: "./"`, `scope: "./"`, `orientation: "landscape"`, theme `#090b12`).
+- `sw.js` — Service worker offline-first dengan cache `./`, `./index.html`, `./manifest.json`, dan `./icons/*`.
+- `icons/` — Berisi `icon.svg`, `icon-192.png`, `icon-512.png`, dan `icon-512-maskable.png`.
 
-## 3-Step Export & itch.io Upload
+## Cara Deploy GitHub Pages → PWABuilder (APK)
 
-1. **Export from AI Studio:** Download or export the project files from AI Studio into a local folder or GitHub repository.
-2. **Build the ZIP:**
-   - **Via GitHub Actions (Automatic):** Push to `main`/`master` (or run **Actions → Build itch.io Bundle**), then download the `slayer-moon-itch` artifact (`slayer-moon-itch.zip`).
-   - **Or Locally:** Run `npm install && npm run build`, then zip the **contents inside `dist/`** (not the `dist/` folder itself) so `index.html` is at the root of the ZIP.
-3. **Upload to itch.io:** Create an **HTML** project on itch.io, set pricing to **Free / Pay What You Want**, upload `slayer-moon-itch.zip`, check **This file will be played in the browser**, set viewport to **1280 × 720** with Fullscreen enabled, and publish.
+1. **Upload ke GitHub**: Buat repository publik baru di GitHub, lalu upload `index.html`, `manifest.json`, `sw.js`, folder `icons/`, dan `README.md` langsung di **root** repository.
+2. **Aktifkan GitHub Pages**: Buka **Settings → Pages → Source**, pilih **Deploy from a branch**, branch `main` folder `/ (root)`, lalu klik **Save**.
+3. **Salin URL HTTPS**: Tunggu ±1 menit sampai situs aktif di `https://<username>.github.io/<nama-repo>/`.
+4. **Cek PWA & Build APK di PWABuilder**:
+   - Buka `https://www.pwabuilder.com/`
+   - Tempel URL GitHub Pages kamu lalu klik **Start**
+   - Pastikan **Manifest**, **Service Worker**, dan **Icons** hijau
+   - Klik **Package for Stores → Android (Trusted Web Activity)** → isi Package ID unik (contoh: `com.koyashii.slayermoon`) → klik **Generate Package** untuk mengunduh APK / AAB.
+
+## Cara Membuat Ulang Icon PNG (`192x192` & `512x512`)
+
+Icon PNG (`icons/icon-192.png`, `icons/icon-512.png`, `icons/icon-512-maskable.png`) sudah tersedia siap pakai di repo ini. Jika ingin regenerate dari `icons/icon.svg`:
+
+- **Opsi 1 — Inkscape CLI**:
+  ```bash
+  inkscape icons/icon.svg -w 192 -h 192 -o icons/icon-192.png
+  inkscape icons/icon.svg -w 512 -h 512 -o icons/icon-512.png
+  ```
+- **Opsi 2 — ImageMagick**:
+  ```bash
+  magick icons/icon.svg -resize 192x192 icons/icon-192.png
+  magick icons/icon.svg -resize 512x512 icons/icon-512.png
+  ```
+- **Opsi 3 — Browser / Online Converter**:
+  Buka `icons/icon.svg` di Figma, Squoosh, atau CloudConvert, lalu ekspor ke PNG ukuran `192×192` dan `512×512`. Untuk `icon-512-maskable.png`, sisakan margin aman ±12–15% di sekitar objek utama agar tidak terpotong oleh bentuk ikon Android.
+
+## Link Dukungan (Opsional)
+
+Secara default, `SUPPORT_LINKS` di `index.html` dibiarkan kosong (`""`) / belum dikonfigurasi. Isi URL Saweria, Ko-fi, atau Trakteer milikmu jika ingin mengaktifkannya di menu **Guide & Credits**.
+
+---
+**Creator:** Koyashii

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="42%" r="65%">
+      <stop offset="0%" stop-color="#18233c"/>
+      <stop offset="100%" stop-color="#090b12"/>
+    </radialGradient>
+    <radialGradient id="halo" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#7dd3fc" stop-opacity="0.38"/>
+      <stop offset="100%" stop-color="#7dd3fc" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="512" height="512" fill="url(#bg)"/>
+  <circle cx="256" cy="240" r="190" fill="url(#halo)"/>
+  <!-- Stars -->
+  <circle cx="118" cy="126" r="4" fill="#e2e8f0" opacity="0.8"/>
+  <circle cx="392" cy="112" r="5" fill="#fde68a" opacity="0.85"/>
+  <circle cx="404" cy="340" r="3.5" fill="#7dd3fc" opacity="0.7"/>
+  <circle cx="104" cy="356" r="3" fill="#e2e8f0" opacity="0.6"/>
+  <!-- Crescent Moon -->
+  <path d="M 278 106 A 136 136 0 1 0 368 338 A 112 112 0 1 1 278 106 Z" fill="#f1f5f9"/>
+  <!-- Katana Slash Arc -->
+  <path d="M 102 390 Q 252 292 414 114" fill="none" stroke="#7dd3fc" stroke-width="18" stroke-linecap="round" opacity="0.92"/>
+  <path d="M 108 386 Q 254 290 408 120" fill="none" stroke="#ffffff" stroke-width="7" stroke-linecap="round"/>
+  <!-- Crimson Guard -->
+  <rect x="132" y="346" width="38" height="12" rx="4" transform="rotate(-42 151 352)" fill="#fbbf24"/>
+  <!-- Hilt -->
+  <line x1="94" y1="404" x2="146" y2="356" stroke="#fb7185" stroke-width="16" stroke-linecap="round"/>
+  <!-- Subtle title mark -->
+  <text x="256" y="452" text-anchor="middle" font-family="Georgia, serif" font-weight="700" font-size="38" letter-spacing="6" fill="#cbd5e1">SM</text>
+</svg>
